@@ -14,7 +14,9 @@ class Routing(unittest.TestCase):
                 os.makedirs(os.path.dirname(path))
                 open(path, "w").close()
             with mock.patch.dict(os.environ, {"HOME": home, "USERPROFILE": home}):
-                self.assertEqual(shlex.split(lc.memory_hook()), [python, hook, "prompt"])
+                found = shlex.split(lc.memory_hook())
+                # Windows accepts both slashes, so compare the paths and not their spelling.
+                self.assertEqual([os.path.normpath(p) for p in found[:2]] + found[2:], [python, hook, "prompt"])
 
     def test_orders_go_to_full(self):
         for q in ("fix the login bug", "yes do it", "should we ship this?", "/full hello", "refactor this file", "implement the login page"):
