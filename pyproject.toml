@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "centsible-llm"
+version = "0.1.0"
+description = "Cut Claude Code token use: simple questions get a lean model call, real work gets full Claude Code."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.9"
+authors = [{ name = "Chad McGlothlin" }]
+keywords = ["claude", "claude-code", "anthropic", "token-optimization", "cost-optimization", "model-routing", "llm-router", "cli", "developer-tools"]
+
+[project.urls]
+Homepage = "https://github.com/chadlmc1970/centsible-llm"
+
+[project.scripts]
+centsible-llm = "centsible_llm:main"
+
+[tool.setuptools]
+py-modules = ["centsible_llm"]

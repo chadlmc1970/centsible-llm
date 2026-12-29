@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+*.before-*
+usage.jsonl
+.env
+build/
+dist/
+*.egg-info/
+bench/results.json
+assets/*.pdf
+Marketing/
+Pricing/
+.DS_Store
+Licensing/
+Addon/
+dist/
+docs/terms.md

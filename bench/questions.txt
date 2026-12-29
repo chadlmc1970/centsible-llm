@@ -1,0 +1,50 @@
+what does git rebase do
+what is the process of putting a project on GitHub
+how are GitHub projects discovered by people searching
+what is the difference between git merge and git rebase
+how do I undo my last commit but keep the changes
+why would a git push be rejected
+what is a good .gitignore for a Python project
+which open source license should I use for a small tool
+why did Tailscale stop on my Mac
+what is the difference between Tailscale and a normal VPN
+how do I keep SSH sessions alive when my Mac sleeps
+how does Universal Clipboard work between two Macs
+what is the difference between a cron job and a launchd agent
+why is my Mac not showing up on the local network
+what does it mean when a port is already in use
+what are AWS best practices for a new account
+should production CDC data live in S3 or RDS
+what is change data capture
+can Snowflake share Iceberg tables with AWS
+what would a basic Cloudflare setup look like for a small site
+what is the difference between a .bak file and a database export
+how do I check which process is using port 8000
+what is a model router
+can a small model handle simple questions as well as a large one
+what is prompt caching and why does it lower cost
+do open source models know their own name
+what is an MCP server
+what is the difference between RAG and fine tuning
+why would a build show in App Store Connect but not on the phone
+how do I give someone a paid iPhone app for free
+why is my iPhone app not counting steps
+what is the difference between TestFlight and ad hoc install
+how do SQL indexes speed up a query
+what is an iFlow in SAP Integration Suite
+thanks, that makes sense
+why does a Python virtual environment matter
+what is in this folder
+what license does this project use
+how does this project decide which model to use
+what does the routing test check
+is this folder a git repository yet
+what Python version do I have on this machine
+how much free disk space do I have
+is anything listening on port 8000 right now
+which version of Claude Code is installed
+does this project have any third party dependencies
+where does this tool save its log
+how many lines is centsible_llm.py
+what happens when the lean model cannot answer in this project
+are there any TODO comments in this code
