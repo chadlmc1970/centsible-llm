@@ -5,7 +5,7 @@ import centsible_llm as lc
 
 class Routing(unittest.TestCase):
     def test_orders_go_to_full(self):
-        for q in ("fix the login bug", "yes do it", "should we ship this?", "/full hello"):
+        for q in ("fix the login bug", "yes do it", "should we ship this?", "/full hello", "refactor this file", "implement the login page"):
             self.assertTrue(lc.real_work(q), q)
 
     def test_questions_stay_lean(self):

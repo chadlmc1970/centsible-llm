@@ -1,0 +1,10 @@
+#!/usr/bin/env python3
+"""Stands in for the Claude CLI on test machines, which have no Claude sign-in."""
+import json, sys
+
+prompt = sys.stdin.read()
+usage = {"input_tokens": 10}
+if "stream-json" in sys.argv:
+    print(json.dumps({"type": "result", "session_id": "test", "result": "full answer", "total_cost_usd": 0.2, "usage": usage}))
+else:
+    print(json.dumps({"result": "lean answer", "total_cost_usd": 0.001, "usage": usage}))

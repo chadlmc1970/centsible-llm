@@ -11,7 +11,7 @@ We ran 50 everyday questions through CentsibleLLM and through stock Claude Code,
 | Total for 50 questions | Stock Claude Code | CentsibleLLM | Saved |
 |---|---|---|---|
 | Input tokens | 1,636,705 | 937,699 | 43% |
-| List price | $1.68 | $1.10 | 35% |
+| List price | $1.68 | $1.09 | 35% |
 | Model time | 309 s | 223 s | 28% |
 
 33 questions stayed lean. For those, the list price was $0.14 against $0.82. The other 17 needed full Claude Code.
