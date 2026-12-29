@@ -1,9 +1,21 @@
-import unittest
+import os, shlex, tempfile, unittest
+from unittest import mock
 
 import centsible_llm as lc
 
 
 class Routing(unittest.TestCase):
+    def test_add_on_is_found(self):
+        with tempfile.TemporaryDirectory(prefix="home with space ") as home:
+            base = os.path.join(home, ".local", "share", "centsible-memory")
+            python = os.path.join(base, "venv", *(("Scripts", "python.exe") if lc.WINDOWS else ("bin", "python")))
+            hook = os.path.join(base, "app", "hooks", "memory_hook.py")
+            for path in (python, hook):
+                os.makedirs(os.path.dirname(path))
+                open(path, "w").close()
+            with mock.patch.dict(os.environ, {"HOME": home, "USERPROFILE": home}):
+                self.assertEqual(shlex.split(lc.memory_hook()), [python, hook, "prompt"])
+
     def test_orders_go_to_full(self):
         for q in ("fix the login bug", "yes do it", "should we ship this?", "/full hello", "refactor this file", "implement the login page"):
             self.assertTrue(lc.real_work(q), q)

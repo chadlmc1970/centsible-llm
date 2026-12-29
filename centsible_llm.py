@@ -15,7 +15,8 @@ CLAUDE = shutil.which("claude") or os.path.expanduser("~/.local/bin/claude")
 def memory_hook():
     """The CentsibleLLM Memory add-on, when it is installed."""
     base = os.path.expanduser("~/.local/share/centsible-memory")
-    command = [os.path.join(base, "venv", "bin", "python"), os.path.join(base, "app", "hooks", "memory_hook.py"), "prompt"]
+    python = ("Scripts", "python.exe") if WINDOWS else ("bin", "python")
+    command = [os.path.join(base, "venv", *python), os.path.join(base, "app", "hooks", "memory_hook.py"), "prompt"]
     return shlex.join(command) if all(os.path.exists(p) for p in command[:2]) else ""
 
 

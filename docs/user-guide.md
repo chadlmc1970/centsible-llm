@@ -40,4 +40,4 @@ Set `CENTSIBLE_PERMISSION` before you start.
 Set `CENTSIBLE_CONTEXT` to a command that prints notes. The command gets `{"prompt": ...}` on its input. CentsibleLLM adds its output to lean questions. The command has 30 seconds to answer.
 
 ## Memory add-on (coming, not available yet)
-CentsibleLLM Memory is a paid add-on in development. It will run on your own computer. Planned price: $9 a month or $90 a year, with 1 week free.
+CentsibleLLM Memory is a paid add-on in development. It will run on your own computer: macOS, with Linux and Windows as a beta. It needs Python 3.12 or later and PostgreSQL 16 or 17. Planned price: $9 a month or $90 a year, with 1 week free.

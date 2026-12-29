@@ -19,7 +19,7 @@ Lean answers are shorter. When one is wrong, type `-` to mark it. To get a full 
 CentsibleLLM is free under the MIT license. The Memory add-on is not available yet. Its planned price is $9 a month or $90 a year, with 1 week free.
 
 ## Does it work on Windows?
-Yes, as a beta. The free tool passes automatic tests on Windows with a stand-in for Claude. We have not tested it there with a real Claude session. The Memory add-on is for macOS only.
+Yes, as a beta. The free tool passes automatic tests on Windows with a stand-in for Claude. We have not tested it there with a real Claude session. The Memory add-on is not available yet. It will run on macOS, with Linux and Windows as a beta.
 
 ## Can we use it at work?
 Yes. The MIT license permits business use. Your Anthropic terms still apply to all model calls.
