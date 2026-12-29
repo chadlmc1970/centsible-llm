@@ -29,6 +29,14 @@ cd centsible-llm
 centsible-llm
 ```
 
+On Windows (beta), run this in PowerShell in place of `./install.sh`:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File install.ps1
+```
+
+Each change is tested on macOS, Linux and Windows with a stand-in for Claude. Real Claude sessions are tested on macOS only.
+
 If you use pipx: `pipx install git+https://github.com/chadlmc1970/centsible-llm`
 
 ## How it works

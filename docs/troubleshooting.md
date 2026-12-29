@@ -24,4 +24,6 @@ rm -rf ~/.local/share/centsible-llm ~/.local/bin/centsible-llm
 ```
 To remove your log also: `rm -rf ~/.centsible-llm`
 
+On Windows, update with `install.ps1`. To uninstall, delete the folder `.local\share\centsible-llm` and the file `.local\bin\centsible-llm.exe` in your user folder.
+
 If you used pipx: `pipx uninstall centsible-llm`

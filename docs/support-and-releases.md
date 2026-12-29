@@ -14,4 +14,4 @@ Support for the free tool is on a best effort basis, with no promised response t
 - Model choice by question
 - `/stats` usage report and `-` to mark a bad answer
 - Optional notes command
-- Installer for macOS and Linux
+- Installer for macOS and Linux, and a beta installer for Windows
