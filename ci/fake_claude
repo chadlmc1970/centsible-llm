@@ -3,6 +3,9 @@
 import json, sys
 
 prompt = sys.stdin.read()
+if "--system-prompt-file" in sys.argv:
+    with open(sys.argv[sys.argv.index("--system-prompt-file") + 1], encoding="utf-8") as f:
+        assert "NEED_FULL" in f.read(), "the system prompt did not arrive"
 usage = {"input_tokens": 10}
 if "stream-json" in sys.argv:
     print(json.dumps({"type": "result", "session_id": "test", "result": "full answer", "total_cost_usd": 0.2, "usage": usage}))

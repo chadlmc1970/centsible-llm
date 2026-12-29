@@ -7,6 +7,10 @@ try:
 except ImportError:
     pass
 
+WINDOWS = sys.platform == "win32"
+if WINDOWS:
+    import msvcrt
+
 CLAUDE = shutil.which("claude") or os.path.expanduser("~/.local/bin/claude")
 def memory_hook():
     """The CentsibleLLM Memory add-on, when it is installed."""
@@ -136,12 +140,20 @@ def pick(q):
     return OPUS
 
 
+def system_file():
+    """The system prompt goes in a file: its quotes and line breaks do not survive a Windows command script."""
+    path = os.path.join(HERE, "system.txt")
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(SYSTEM)
+    return path
+
+
 def records(q):
     """Runs CENTSIBLE_CONTEXT. It gets {"prompt": question} on stdin and prints plain text or Claude Code hook JSON."""
     if not CONTEXT:
         return ""
     try:
-        out = subprocess.run(shlex.split(CONTEXT), capture_output=True, text=True, timeout=30,
+        out = subprocess.run(shlex.split(CONTEXT), capture_output=True, text=True, encoding="utf-8", timeout=30,
                              input=json.dumps({"prompt": q, "session_id": str(uuid.uuid4()), "hook_event_name": "UserPromptSubmit", "cwd": os.getcwd()})).stdout.strip()
     except (OSError, ValueError, subprocess.TimeoutExpired):
         return ""
@@ -156,8 +168,8 @@ def lean(q, past):
     found = records(q)
     prompt = (f"Records:\n{found}\n\n" if found else "") + past + f"Question: {q}"
     start = time.time()
-    done = subprocess.run([CLAUDE, "-p", "--model", model, "--output-format", "json", "--no-session-persistence", "--system-prompt", SYSTEM] + LEAN,
-                          input=prompt, capture_output=True, text=True, timeout=120, cwd=HERE)
+    done = subprocess.run([CLAUDE, "-p", "--model", model, "--output-format", "json", "--no-session-persistence", "--system-prompt-file", system_file()] + LEAN,
+                          input=prompt, capture_output=True, text=True, encoding="utf-8", timeout=120, cwd=HERE)
     d = json.loads(done.stdout)
     if d.get("is_error"):
         raise ValueError(d.get("result") or "the model call failed")
@@ -177,7 +189,7 @@ def full(q, past, state):
         command += ["--resume", state["session"]]
     start = time.time()
     answer = ""
-    proc = subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
+    proc = subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, encoding="utf-8")
     spinner = Spinner("Working")
     spinner.__enter__()
     try:
@@ -231,13 +243,13 @@ def full(q, past, state):
 
 
 def log(row):
-    with open(LOG, "a") as f:
+    with open(LOG, "a", encoding="utf-8") as f:
         f.write(json.dumps({"at": int(time.time()), **row}) + "\n")
 
 
 def stats(days=7):
     try:
-        with open(LOG) as f:
+        with open(LOG, encoding="utf-8") as f:
             rows = [json.loads(line) for line in f if line.strip()]
     except FileNotFoundError:
         rows = []
@@ -282,6 +294,14 @@ def ask(q, history, state):
     state["seen"] = len(history)
 
 
+def more_waiting():
+    """True when more of a pasted block is still arriving."""
+    if not WINDOWS:
+        return bool(select.select([sys.stdin], [], [], 0.05)[0])
+    time.sleep(0.05)
+    return sys.stdin.isatty() and msvcrt.kbhit()  # select() cannot watch a keyboard on Windows
+
+
 def read():
     """The input box: a rule above and below while typing, then only the message stays."""
     if TTY:
@@ -295,7 +315,7 @@ def read():
             sys.stdout.write("\n\n")
         raise
     # A pasted block arrives all at once: keep it as one question.
-    while select.select([sys.stdin], [], [], 0.05)[0]:
+    while more_waiting():
         line = sys.stdin.readline()
         if not line:
             break
@@ -312,6 +332,10 @@ def read():
 
 
 def main():
+    if WINDOWS:
+        os.system("")  # turns on color codes in the older console
+        for stream in (sys.stdin, sys.stdout, sys.stderr):
+            stream.reconfigure(encoding="utf-8", errors="replace")
     os.makedirs(HERE, mode=0o700, exist_ok=True)
     banner()
     history, state = [], {}
