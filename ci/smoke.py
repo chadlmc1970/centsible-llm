@@ -25,6 +25,7 @@ for line in ('what does "git rebase" do & why is it 100% safe', "fix the login b
     time.sleep(3)
 output = proc.communicate(timeout=120)[0]
 assert proc.returncode == 0, output
+sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # the Windows log default cannot print the box lines
 print(output)
 for expected in ("lean answer", "2 questions", "Lean answered alone: 1"):
     assert expected in output, expected
