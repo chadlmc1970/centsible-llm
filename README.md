@@ -59,7 +59,7 @@ No telemetry. The log stays in `~/.centsible-llm/usage.jsonl`. It stores questio
 
 ## Guides
 
-[Quick start](docs/quick-start.md) · [User guide](docs/user-guide.md) · [FAQ](docs/faq.md) · [Security and privacy](docs/security-and-privacy.md) · [Troubleshooting](docs/troubleshooting.md) · [Support and releases](docs/support-and-releases.md)
+[Quick start](docs/quick-start.md) · [User guide](docs/user-guide.md) · [FAQ](docs/faq.md) · [Security and privacy](docs/security-and-privacy.md) · [Troubleshooting](docs/troubleshooting.md) · [Support and releases](docs/support-and-releases.md) · [Terms](docs/terms.md)
 
 ## Contributing
 
